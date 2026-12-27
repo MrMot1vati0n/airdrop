@@ -2,19 +2,23 @@ package com.example.airdrop;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.BossEvent.BossBarColor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 
 public enum Tier {
-    COMMON("Обычный", ChatFormatting.GRAY),
-    EPIC("Эпический", ChatFormatting.LIGHT_PURPLE),
-    LEGENDARY("Легендарный", ChatFormatting.YELLOW),
-    MYTHIC("Мифический", ChatFormatting.RED);
+    COMMON("Обычный", ChatFormatting.GRAY, BossBarColor.WHITE),
+    EPIC("Эпический", ChatFormatting.LIGHT_PURPLE, BossBarColor.PURPLE),
+    LEGENDARY("Легендарный", ChatFormatting.YELLOW, BossBarColor.YELLOW),
+    MYTHIC("Мифический", ChatFormatting.RED, BossBarColor.RED);
 
     public final String title;
     public final ChatFormatting color;
 
-    Tier(String title, ChatFormatting color) {
+    public final BossBarColor bar;
+
+    Tier(String title, ChatFormatting color, BossBarColor bar) {
+        this.bar = bar;
         this.title = title;
         this.color = color;
     }
